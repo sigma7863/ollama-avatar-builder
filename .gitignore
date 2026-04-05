@@ -1,0 +1,42 @@
+node_modules
+
+# Output
+.output
+.vercel
+.netlify
+.wrangler
+/.svelte-kit
+/build
+dist
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.env.*
+!.env.example
+!.env.test
+
+# Vite
+vite.config.js.timestamp-*
+vite.config.ts.timestamp-*
+
+# Logs & local debug (Cursor セッションなど)
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.cursor/debug-*.log
+
+# Test / coverage
+coverage
+
+# Tooling cache
+.eslintcache
+*.tsbuildinfo
+
+# Editor (ローカル設定のみ除外)
+.idea
