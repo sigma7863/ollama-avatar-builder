@@ -67,41 +67,11 @@
 		downloadError = '';
 		const size = 512;
 		try {
-			// #region agent log
-			fetch('http://127.0.0.1:7331/ingest/16cb1a1d-6299-47a1-8ef7-5428dfad4c0f', {
-				method: 'POST',
-				headers: { 'Content-Type': 'application/json', 'X-Debug-Session-Id': '277d06' },
-				body: JSON.stringify({
-					sessionId: '277d06',
-					runId: 'post-fix',
-					hypothesisId: 'H1',
-					location: '+page.svelte:downloadPng',
-					message: 'downloadPng start',
-					data: { layerCount: layers.length },
-					timestamp: Date.now()
-				})
-			}).catch(() => {});
-			// #endregion
 			const canvas = document.createElement('canvas');
 			canvas.width = size;
 			canvas.height = size;
 			const ctx = canvas.getContext('2d');
 			if (!ctx) {
-				// #region agent log
-				fetch('http://127.0.0.1:7331/ingest/16cb1a1d-6299-47a1-8ef7-5428dfad4c0f', {
-					method: 'POST',
-					headers: { 'Content-Type': 'application/json', 'X-Debug-Session-Id': '277d06' },
-					body: JSON.stringify({
-						sessionId: '277d06',
-						runId: 'post-fix',
-						hypothesisId: 'H2',
-						location: '+page.svelte:downloadPng',
-						message: 'getContext 2d null',
-						data: {},
-						timestamp: Date.now()
-					})
-				}).catch(() => {});
-				// #endregion
 				downloadError = 'キャンバスを初期化できませんでした。';
 				return;
 			}
@@ -120,21 +90,6 @@
 				canvas.toBlob((b) => resolve(b), 'image/png');
 			});
 			if (!blob) {
-				// #region agent log
-				fetch('http://127.0.0.1:7331/ingest/16cb1a1d-6299-47a1-8ef7-5428dfad4c0f', {
-					method: 'POST',
-					headers: { 'Content-Type': 'application/json', 'X-Debug-Session-Id': '277d06' },
-					body: JSON.stringify({
-						sessionId: '277d06',
-						runId: 'post-fix',
-						hypothesisId: 'H3',
-						location: '+page.svelte:downloadPng',
-						message: 'toBlob returned null',
-						data: {},
-						timestamp: Date.now()
-					})
-				}).catch(() => {});
-				// #endregion
 				throw new Error('PNG の生成に失敗しました。');
 			}
 			const a = document.createElement('a');
@@ -143,39 +98,8 @@
 			a.download = 'ollama-llama-avatar.png';
 			a.click();
 			queueMicrotask(() => URL.revokeObjectURL(url));
-			// #region agent log
-			fetch('http://127.0.0.1:7331/ingest/16cb1a1d-6299-47a1-8ef7-5428dfad4c0f', {
-				method: 'POST',
-				headers: { 'Content-Type': 'application/json', 'X-Debug-Session-Id': '277d06' },
-				body: JSON.stringify({
-					sessionId: '277d06',
-					runId: 'post-fix',
-					hypothesisId: 'H4',
-					location: '+page.svelte:downloadPng',
-					message: 'downloadPng success',
-					data: { bytes: blob.size },
-					timestamp: Date.now()
-				})
-			}).catch(() => {});
-			// #endregion
 		} catch (e) {
-			const msg = e instanceof Error ? e.message : 'PNG の保存に失敗しました';
-			downloadError = msg;
-			// #region agent log
-			fetch('http://127.0.0.1:7331/ingest/16cb1a1d-6299-47a1-8ef7-5428dfad4c0f', {
-				method: 'POST',
-				headers: { 'Content-Type': 'application/json', 'X-Debug-Session-Id': '277d06' },
-				body: JSON.stringify({
-					sessionId: '277d06',
-					runId: 'post-fix',
-					hypothesisId: 'H5',
-					location: '+page.svelte:downloadPng',
-					message: 'downloadPng catch',
-					data: { errorMessage: msg },
-					timestamp: Date.now()
-				})
-			}).catch(() => {});
-			// #endregion
+			downloadError = e instanceof Error ? e.message : 'PNG の保存に失敗しました';
 		}
 	}
 </script>
